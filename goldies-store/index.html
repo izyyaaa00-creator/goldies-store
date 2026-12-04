@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GOLDIES Brownies — brownies premium dengan rasa cokelat rich dan tekstur lembut.">
+  <title>GOLDIES Brownies | Sweet Moments</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="topbar">✦ Brownies premium, dibuat dengan bahan pilihan ♡</div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="GOLDIES home"><span class="brand-mark">G</span><span>GOLDIES<small> B R O W N I E S </small></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">☰</button>
+    <nav id="mainNav">
+      <a href="#home" class="active">Home</a>
+      <a href="#products">Products</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="login.html">Admin</a>
+</nav>
+    </nav>
+    <div class="header-actions">
+      <button class="cart-button" id="openCart" aria-label="Buka keranjang">♧ <span id="cartCount">0</span></button>
+      <a class="button button-dark header-order" href="#products">Pesan Sekarang ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow">Lembut. Cokelat Rich. Istimewa. ♡</p>
+        <h1>GOLDIES <span>Brownies</span></h1>
+        <p class="hero-description">Nikmati brownies premium dengan rasa yang rich dan tekstur yang lembut, dibuat dari bahan pilihan terbaik.</p>
+        <a class="button button-light" href="#products">Temukan Favoritmu <span>→</span></a>
+        <div class="hero-note">Baked with love, shared with happiness.</div>
+      </div>
+      <div class="hero-photo" role="img" aria-label="Brownies cokelat GOLDIES"></div>
+    </section>
+
+    <section class="products-section section-wrap" id="products">
+      <div class="section-heading">
+        <p class="eyebrow">A little happiness in every bite</p>
+        <h2>Our Products</h2>
+        <p>Pilihan varian brownies favorit kamu ♡</p>
+      </div>
+      <div class="toolbar">
+        <div class="filter-list" id="categoryFilters">
+          <button class="filter active" data-category="all">Semua</button>
+          <button class="filter" data-category="Chocolate">Chocolate</button>
+          <button class="filter" data-category="Matcha">Matcha</button>
+          <button class="filter" data-category="Special">Special</button>
+        </div>
+        <label class="sort-label">Urutkan
+          <select id="sortSelect">
+            <option value="default">Rekomendasi</option>
+            <option value="asc">Harga terendah</option>
+            <option value="desc">Harga tertinggi</option>
+          </select>
+        </label>
+      </div>
+      <div class="product-grid" id="productGrid">
+        <div class="loading-state">Memuat pilihan brownies...</div>
+      </div>
+      <p class="api-note" id="apiMessage"></p>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="about-image"></div>
+      <div class="about-copy">
+        <p class="eyebrow">Made for your sweet moments</p>
+        <h2>A little treat,<br> a lot of happiness.</h2>
+        <p>GOLDIES menghadirkan brownies dengan tekstur lembut, rasa cokelat yang kaya, dan pilihan topping yang bikin setiap momen terasa lebih spesial.</p>
+        <a href="#products" class="text-link">Pilih brownies favoritmu ↗</a>
+      </div>
+    </section>
+
+    <section class="contact-strip" id="contact">
+      <div><p class="eyebrow">Something sweet is waiting</p><h2>Make today a little sweeter.</h2></div>
+      <a class="button button-light" href="#products">Order your brownies →</a>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#home">GOLDIES <small>B R O W N I E S</small></a><p>Sweet moments start with GOLDIES. ♡</p><span>© 2026 GOLDIES Brownies</span></footer>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Keranjang belanja" aria-hidden="true">
+    <div class="drawer-head"><div><p class="eyebrow">Your selection</p><h2>Keranjang</h2></div><button class="icon-button" id="closeCart" aria-label="Tutup">×</button></div>
+    <div class="cart-items" id="cartItems"><p class="empty-cart">Keranjang kamu masih kosong.</p></div>
+    <div class="cart-footer"><div class="total-line"><span>Total</span><strong id="cartTotal">Rp0</strong></div><button class="button button-dark checkout-button" id="checkoutButton">Lanjut Pesan →</button></div>
+  </aside>
+  <div class="modal-backdrop" id="checkoutBackdrop">
+    <section class="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+      <div class="drawer-head"><div><p class="eyebrow">Almost there</p><h2 id="checkoutTitle">Data Pemesan</h2></div><button class="icon-button" id="closeCheckout" aria-label="Tutup">×</button></div>
+      <form id="checkoutForm">
+        <label>Nama lengkap<input name="nama_pelanggan" required placeholder="Nama kamu"></label>
+        <label>Nomor HP<input name="nomor_hp" required inputmode="numeric" pattern="[0-9]{10,15}" placeholder="08xxxxxxxxxx"></label>
+        <label>Alamat lengkap<textarea name="alamat" required rows="3" placeholder="Alamat pengiriman"></textarea></label>
+        <div class="checkout-summary" id="checkoutSummary"></div>
+        <button class="button button-dark checkout-button" type="submit" id="submitOrder">Kirim Pesanan</button>
+        <p class="form-message" id="formMessage" role="status"></p>
+      </form>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>

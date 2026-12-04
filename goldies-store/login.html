@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Admin | GOLDIES</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-page">
+
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-logo">GOLDIES</div>
+            <p class="login-subtitle">BROWNIES & SWEET MOMENTS</p>
+
+            <div class="login-heading">
+                <h2>Welcome Back!</h2>
+                <p>Silakan login untuk mengakses dashboard admin.</p>
+            </div>
+
+            <form id="loginForm">
+                <div class="login-field">
+                    <label for="username">Username</label>
+                    <input
+                        type="text"
+                        id="username"
+                        placeholder="Masukkan username"
+                        required
+                    >
+                </div>
+
+                <div class="login-field">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Masukkan password"
+                        required
+                    >
+                </div>
+
+                <p id="pesanLogin"></p>
+
+                <button type="submit" class="login-button">
+                    Login sebagai Admin
+                </button>
+            </form>
+
+            <p class="login-footer">GOLDIES © 2026</p>
+        </div>
+    </div>
+
+    <script src="login.js"></script>
+</body>
+</html>
